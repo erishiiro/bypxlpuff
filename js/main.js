@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    var emailTo = "orders@examplewebsite142.com";
+    var emailTo = "hello@examplewebsite142.com";
     var subject = "Contact Us — " + topic;
 
     var body =
