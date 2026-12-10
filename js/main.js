@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
-
+ 
   // ======================================
   // CONTACT US — SEND MESSAGE
   // ======================================
@@ -499,30 +499,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var topic = document.getElementById("contactSubject").value.trim();
     var message = document.getElementById("contactMessage").value.trim();
 
-    // Check required fields
     if (!name || !email || !topic || !message) {
       alert("Please fill in all fields.");
       return;
     }
 
-    // Email details
-    var emailTo = "hello@examplewebsite142.com";
-    var subject = encodeURIComponent("Contact Us — " + topic);
-    var LINE = "%0D%0A";
+    var emailTo = "orders@examplewebsite142.com";
+    var subject = "Contact Us — " + topic;
 
     var body =
-      "Hello by pxlpuff Team!" + LINE + LINE +
-      "Name: " + encodeURIComponent(name) + LINE +
-      "Email: " + encodeURIComponent(email) + LINE +
-      "Subject: " + encodeURIComponent(topic) + LINE + LINE +
-      "Message:" + LINE +
-      encodeURIComponent(message);
+      "Hello by pxlpuff Team!\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Subject: " + topic + "\n\n" +
+      "Message:\n" + message;
 
-    // Open Gmail compose
-    window.open(
-      "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(emailTo) +
-      "&su=" + subject +
-      "&body=" + body,
-      "_blank"
-    );
+    var gmailLink =
+      "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=" + encodeURIComponent(emailTo) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = gmailLink;
   });
