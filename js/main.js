@@ -487,44 +487,42 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// ======================================
-// CONTACT US — SEND MESSAGE
-// ======================================
+  // ======================================
+  // CONTACT US — SEND MESSAGE
+  // ======================================
 
-function initContactForm() {
-  var form = document.getElementById('contactForm');
-
-  if (!form) return;
-
-  form.addEventListener('submit', function(e) {
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    var name = document.getElementById('name').value.trim();
-    var email = document.getElementById('email').value.trim();
-    var subjectText = document.getElementById('subject').value.trim();
-    var message = document.getElementById('message').value.trim();
+    var name = document.getElementById("contactName").value.trim();
+    var email = document.getElementById("contactEmail").value.trim();
+    var topic = document.getElementById("contactSubject").value.trim();
+    var message = document.getElementById("contactMessage").value.trim();
 
-    var emailTo = 'orders@examplewebsite142.com';
-    var subject = encodeURIComponent('Contact Us — ' + subjectText);
-    var LINE = '%0D%0A';
+    // Check required fields
+    if (!name || !email || !topic || !message) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    // Email details
+    var emailTo = "hello@examplewebsite142.com";
+    var subject = encodeURIComponent("Contact Us — " + topic);
+    var LINE = "%0D%0A";
 
     var body =
-      'Hello by pxlpuff Team!' + LINE + LINE +
-      'Name: ' + encodeURIComponent(name) + LINE +
-      'Email: ' + encodeURIComponent(email) + LINE +
-      'Subject: ' + encodeURIComponent(subjectText) + LINE + LINE +
-      'Message:' + LINE +
+      "Hello by pxlpuff Team!" + LINE + LINE +
+      "Name: " + encodeURIComponent(name) + LINE +
+      "Email: " + encodeURIComponent(email) + LINE +
+      "Subject: " + encodeURIComponent(topic) + LINE + LINE +
+      "Message:" + LINE +
       encodeURIComponent(message);
 
+    // Open Gmail compose
     window.open(
-      'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(emailTo) +
-      '&su=' + subject +
-      '&body=' + body,
-      '_blank'
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(emailTo) +
+      "&su=" + subject +
+      "&body=" + body,
+      "_blank"
     );
   });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  initContactForm();
-});
