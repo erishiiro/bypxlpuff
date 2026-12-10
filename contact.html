@@ -200,6 +200,8 @@
   document.getElementById("subscribeForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
+    alert("Subscribe button is working!");
+
     const emailInput = this.querySelector('input[name="email"]');
     const email = emailInput.value.trim();
 
